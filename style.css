@@ -1,0 +1,1027 @@
+/* ============================================================
+   PacRacer - Полный CSS (переписан)
+   Персонаж Пакман сделан максимально просто и надёжно.
+   Никаких conic-gradient, только border + transform.
+   ============================================================ */
+
+/* --- Базовые переменные --- */
+:root {
+    --yellow: #ffd700;
+    --yellow-dark: #ffb700;
+    --blue: #2121de;
+    --red: #ff4444;
+    --cyan: #00f0ff;
+    --bg-dark: #0a0a1a;
+    --bg-medium: #141428;
+    --bg-card: #1e1e38;
+    --bg-card-hover: #282850;
+    --text-light: #f0f0f0;
+    --text-muted: #a0a0c0;
+    --radius: 16px;
+    --transition: 0.3s ease;
+}
+
+/* --- Сброс --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ============================================================
+   ЗАГЛУШКИ ДЛЯ ИЗОБРАЖЕНИЙ
+   ============================================================ */
+.img-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+    background: linear-gradient(135deg, #1a1a3a, #2a2a5a);
+    border: 2px dashed #4a4a8a;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.img-placeholder:hover {
+    border-color: var(--yellow);
+}
+
+/* ============================================================
+   ПАКМАН — ПРОСТАЯ И НАДЁЖНАЯ ВЕРСИЯ
+   Используем квадратный контейнер, внутри жёлтый круг.
+   Рот делаем через второй div, который поворачивается.
+   Глаз — маленький чёрный круг.
+   ============================================================ */
+
+/* Общий контейнер для Пакмана */
+.pacman {
+    position: relative;
+    /* Размер задаётся в конкретных классах ниже */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Жёлтый круг — тело Пакмана */
+.pacman-body {
+    width: 100%;
+    height: 100%;
+    background: var(--yellow);
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden; /* Чтобы рот не вылезал за пределы */
+    box-shadow: 
+        0 0 20px rgba(255, 215, 0, 0.5),
+        inset 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+/* 
+   Рот Пакмана — чёрный треугольник.
+   Делаем через квадрат, повёрнутый на 45 градусов.
+   Он перекрывает правую часть круга, создавая вырез.
+*/
+.pacman-mouth {
+    position: absolute;
+    /* Чёрный квадрат */
+    width: 50%;
+    height: 50%;
+    background: #0a0a1a; /* Цвет фона сайта, чтобы сливался */
+    /* Располагаем в правом верхнем углу */
+    top: 0;
+    right: 0;
+    /* Поворачиваем, чтобы получился треугольник */
+    transform-origin: bottom left;
+    transform: rotate(45deg);
+    /* Анимация открывания рта */
+    animation: chomp 0.4s ease-in-out infinite alternate;
+}
+
+/* Глаз — простой чёрный круг */
+.pacman-eye {
+    position: absolute;
+    background: #000;
+    border-radius: 50%;
+    z-index: 3;
+}
+
+/* ============================================================
+   РАЗМЕРЫ ПАКМАНОВ В РАЗНЫХ МЕСТАХ
+   ============================================================ */
+
+/* --- Логотип в шапке --- */
+.pacman-logo {
+    width: 40px;
+    height: 40px;
+}
+
+.pacman-logo .pacman-mouth {
+    width: 50%;
+    height: 50%;
+    top: 0;
+    right: 0;
+    transform-origin: bottom left;
+    transform: rotate(45deg);
+    background: #0a0a1a;
+    animation: chompSmall 0.4s ease-in-out infinite alternate;
+}
+
+.pacman-logo .pacman-eye {
+    width: 7px;
+    height: 7px;
+    top: 8px;
+    right: 14px;
+}
+
+/* --- Главный экран (большой) --- */
+.pacman-hero {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+}
+
+.pacman-hero .pacman-body {
+    box-shadow: 
+        0 0 40px rgba(255, 215, 0, 0.6),
+        0 0 80px rgba(255, 215, 0, 0.2),
+        inset 0 0 25px rgba(255, 255, 255, 0.3);
+}
+
+.pacman-hero .pacman-mouth {
+    width: 50%;
+    height: 50%;
+    top: 0;
+    right: 0;
+    transform-origin: bottom left;
+    transform: rotate(45deg);
+    background: #0a0a1a;
+    animation: chompBig 0.5s ease-in-out infinite alternate;
+}
+
+.pacman-hero .pacman-eye {
+    width: 16px;
+    height: 16px;
+    top: 25px;
+    right: 48px;
+}
+
+/* Тень под большим Пакманом */
+.pacman-hero-shadow {
+    width: 100px;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 50%;
+    margin: 10px auto 0;
+    filter: blur(5px);
+}
+
+/* --- Маленький в карточках --- */
+.pacman-card {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto;
+}
+
+.pacman-card .pacman-body {
+    box-shadow: 
+        0 0 15px rgba(255, 215, 0, 0.5),
+        inset 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.pacman-card .pacman-mouth {
+    width: 50%;
+    height: 50%;
+    top: 0;
+    right: 0;
+    transform-origin: bottom left;
+    transform: rotate(45deg);
+    background: var(--bg-card);
+    animation: chompSmall 0.4s ease-in-out infinite alternate;
+}
+
+.pacman-card .pacman-eye {
+    width: 8px;
+    height: 8px;
+    top: 12px;
+    right: 22px;
+}
+
+/* --- CTA секция --- */
+.pacman-cta {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto;
+}
+
+.pacman-cta .pacman-body {
+    box-shadow: 
+        0 0 15px rgba(255, 215, 0, 0.5),
+        inset 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+.pacman-cta .pacman-mouth {
+    width: 50%;
+    height: 50%;
+    top: 0;
+    right: 0;
+    transform-origin: bottom left;
+    transform: rotate(45deg);
+    background: #141430;
+    animation: chompSmall 0.4s ease-in-out infinite alternate;
+}
+
+.pacman-cta .pacman-eye {
+    width: 7px;
+    height: 7px;
+    top: 10px;
+    right: 19px;
+}
+
+/* --- Футер --- */
+.pacman-footer {
+    width: 25px;
+    height: 25px;
+}
+
+.pacman-footer .pacman-mouth {
+    width: 50%;
+    height: 50%;
+    top: 0;
+    right: 0;
+    transform-origin: bottom left;
+    transform: rotate(45deg);
+    background: #050510;
+    animation: chompSmall 0.4s ease-in-out infinite alternate;
+}
+
+.pacman-footer .pacman-eye {
+    width: 4px;
+    height: 4px;
+    top: 5px;
+    right: 8px;
+}
+
+/* ============================================================
+   АНИМАЦИИ РТА (простые и надёжные)
+   ============================================================ */
+
+/* Большой Пакман: рот открывается шире */
+@keyframes chompBig {
+    0% {
+        /* Рот открыт: квадрат больше */
+        width: 55%;
+        height: 55%;
+        transform: rotate(45deg);
+    }
+    100% {
+        /* Рот закрыт: квадрат меньше (уже вырез) */
+        width: 35%;
+        height: 35%;
+        transform: rotate(45deg);
+    }
+}
+
+/* Маленький Пакман: стандартное чавканье */
+@keyframes chompSmall {
+    0% {
+        width: 55%;
+        height: 55%;
+        transform: rotate(45deg);
+    }
+    100% {
+        width: 30%;
+        height: 30%;
+        transform: rotate(45deg);
+    }
+}
+
+/* Для логотипа (средний) */
+@keyframes chomp {
+    0% {
+        width: 55%;
+        height: 55%;
+        transform: rotate(45deg);
+    }
+    100% {
+        width: 30%;
+        height: 30%;
+        transform: rotate(45deg);
+    }
+}
+
+/* ============================================================
+   ШАПКА САЙТА
+   ============================================================ */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 15px 0;
+    transition: background-color var(--transition), padding var(--transition);
+    background-color: transparent;
+}
+
+.header.scrolled {
+    background-color: rgba(10, 10, 26, 0.95);
+    padding: 10px 0;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.6);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Логотип в шапке */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.logo-text .highlight {
+    color: var(--yellow);
+}
+
+/* Навигация */
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 5px;
+    transition: color var(--transition);
+    font-size: 1rem;
+}
+
+.nav-list a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--yellow);
+    transition: width var(--transition);
+}
+
+.nav-list a:hover {
+    color: var(--yellow);
+}
+
+.nav-list a:hover::after {
+    width: 100%;
+}
+
+/* Бургер-меню */
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 10;
+}
+
+.burger-line {
+    width: 100%;
+    height: 3px;
+    background-color: var(--yellow);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.mobile-menu-btn.open .burger-line:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.mobile-menu-btn.open .burger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-btn.open .burger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ============================================================
+   ГЛАВНАЯ СЕКЦИЯ (HERO)
+   ============================================================ */
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #0a0a1a, #141430, #1a1a40, #0d0d28);
+    overflow: hidden;
+}
+
+/* Фоновые точки */
+.pixel-dots-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle, rgba(255, 215, 0, 0.15) 2px, transparent 2px),
+        radial-gradient(circle, rgba(0, 240, 255, 0.1) 1px, transparent 1px);
+    background-size: 40px 40px, 20px 20px;
+    background-position: 0 0, 10px 10px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.hero-image-wrapper {
+    flex: 1 1 300px;
+    position: relative;
+    text-align: center;
+}
+
+/* Плавающие монетки */
+.floating-coins {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.coin {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: floatCoin 3s ease-in-out infinite;
+}
+
+.coin-1 { top: 5%; left: 5%; animation-delay: 0s; }
+.coin-2 { top: 70%; right: 5%; animation-delay: 0.8s; }
+.coin-3 { bottom: 10%; left: 60%; animation-delay: 1.6s; }
+.coin-4 { top: 35%; right: 15%; animation-delay: 2.4s; }
+
+@keyframes floatCoin {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.7; }
+    50% { transform: translateY(-20px) scale(1.3); opacity: 1; }
+}
+
+.hero-text {
+    flex: 1 1 400px;
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+.hero-title .title-line {
+    display: block;
+}
+
+.hero-title .highlight-text {
+    color: var(--yellow);
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    max-width: 500px;
+}
+
+/* Кнопки */
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    transition: all var(--transition);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--yellow);
+    color: #000;
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+}
+
+.btn-primary:hover {
+    background: #ffed4a;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #fff;
+    border: 2px solid var(--cyan);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+.btn-secondary:hover {
+    background: rgba(0, 240, 255, 0.1);
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
+    transform: translateY(-3px);
+}
+
+.btn-large {
+    padding: 18px 40px;
+    font-size: 1.2rem;
+}
+
+/* Статистика */
+.hero-stats {
+    display: flex;
+    gap: 30px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--yellow);
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Индикатор скролла */
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-muted);
+    z-index: 2;
+    animation: bounce 2s infinite;
+}
+
+.scroll-arrow {
+    font-size: 1.2rem;
+    margin-top: 5px;
+    color: var(--yellow);
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(-15px); }
+    60% { transform: translateX(-50%) translateY(-7px); }
+}
+
+/* ============================================================
+   ОБЩИЕ СТИЛИ СЕКЦИЙ
+   ============================================================ */
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 50px;
+    font-size: 1.1rem;
+}
+
+/* ============================================================
+   СЕКЦИЯ ГЕЙМПЛЕЯ
+   ============================================================ */
+.gameplay-section {
+    padding: 80px 0;
+    background: var(--bg-medium);
+}
+
+.gameplay-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.gameplay-card {
+    background: var(--bg-card);
+    padding: 30px 20px;
+    border-radius: var(--radius);
+    text-align: center;
+    transition: all var(--transition);
+    border: 1px solid transparent;
+}
+
+.gameplay-card:hover {
+    transform: translateY(-8px);
+    background: var(--bg-card-hover);
+    border-color: var(--yellow);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.card-icon-wrapper {
+    margin-bottom: 20px;
+}
+
+.card-emoji {
+    font-size: 3rem;
+    display: block;
+}
+
+.gameplay-card h3 {
+    color: var(--yellow);
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+}
+
+.gameplay-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.gameplay-screenshot {
+    max-width: 800px;
+    margin: 0 auto;
+    height: 350px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ============================================================
+   СЕКЦИЯ ДЕТАЛЕЙ
+   ============================================================ */
+.customization-section {
+    padding: 80px 0;
+    background: var(--bg-dark);
+}
+
+.parts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.part-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all var(--transition);
+    border: 1px solid transparent;
+}
+
+.part-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--cyan);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+}
+
+.part-image {
+    height: 180px;
+}
+
+.part-info {
+    padding: 20px;
+}
+
+.part-info h3 {
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.part-info p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.part-price {
+    display: inline-block;
+    background: rgba(255, 215, 0, 0.15);
+    color: var(--yellow);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.car-showcase {
+    max-width: 700px;
+    margin: 0 auto;
+    height: 300px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 2px solid var(--yellow);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+}
+
+/* ============================================================
+   СЕКЦИЯ ГОРОДА
+   ============================================================ */
+.world-section {
+    padding: 80px 0;
+    background: var(--bg-medium);
+}
+
+.world-layout {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.world-text {
+    flex: 1 1 400px;
+}
+
+.world-features-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.world-features-list li {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    padding: 15px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    transition: all var(--transition);
+}
+
+.world-features-list li:hover {
+    background: var(--bg-card-hover);
+    transform: translateX(5px);
+}
+
+.list-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.world-features-list strong {
+    display: block;
+    color: var(--yellow);
+    margin-bottom: 4px;
+}
+
+.world-features-list p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.world-image {
+    flex: 1 1 350px;
+    height: 350px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 240, 255, 0.15);
+}
+
+/* ============================================================
+   СЕКЦИЯ CTA
+   ============================================================ */
+.cta-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #141430, #0a0a1a);
+    text-align: center;
+}
+
+.cta-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.cta-section h2 {
+    font-size: 2.2rem;
+    color: #fff;
+}
+
+.cta-section p {
+    color: var(--text-muted);
+    max-width: 500px;
+    margin-bottom: 20px;
+}
+
+/* ============================================================
+   ПОДВАЛ
+   ============================================================ */
+.footer {
+    background: #050510;
+    padding: 30px 0;
+    border-top: 2px solid #1a1a40;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.footer p {
+    color: var(--text-muted);
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.social-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.social-link:hover {
+    color: var(--yellow);
+}
+
+/* ============================================================
+   АДАПТИВНОСТЬ (МОБИЛЬНЫЕ УСТРОЙСТВА)
+   ============================================================ */
+@media (max-width: 768px) {
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 100px;
+    }
+
+    .hero-title {
+        font-size: 2.2rem;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-stats {
+        justify-content: center;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    /* Мобильное меню */
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .main-nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 75%;
+        height: 100vh;
+        background: rgba(10, 10, 26, 0.98);
+        backdrop-filter: blur(15px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: right 0.4s ease;
+        z-index: 5;
+    }
+
+    .main-nav.active {
+        right: 0;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: center;
+        gap: 35px;
+    }
+
+    .nav-list a {
+        font-size: 1.3rem;
+    }
+
+    .world-layout {
+        flex-direction: column;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.8rem;
+    }
+
+    .hero-stats {
+        gap: 15px;
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+    }
+
+    .parts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pacman-hero {
+        width: 120px;
+        height: 120px;
+    }
+
+    .pacman-hero .pacman-eye {
+        width: 12px;
+        height: 12px;
+        top: 20px;
+        right: 38px;
+    }
+}

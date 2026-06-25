@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PacRacer: Построй Мечту — 3D Симулятор Машины</title>
+    <!-- Подключаем внешний CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 
+        Шапка сайта с навигацией.
+        Фиксированная, при скролле меняет фон через JS.
+    -->
+    <header id="main-header" class="header">
+        <div class="container header-container">
+            <!-- Логотип игры с Пакманом -->
+            <div class="logo">
+                <!-- Пакман в логотипе -->
+                <div class="pacman pacman-logo">
+                    <div class="pacman-body">
+                        <div class="pacman-mouth"></div>
+                        <div class="pacman-eye"></div>
+                    </div>
+                </div>
+                <h1 class="logo-text">Pac<span class="highlight">Racer</span></h1>
+            </div>
+            
+            <!-- Навигация по секциям -->
+            <nav class="main-nav" id="main-nav">
+                <ul class="nav-list">
+                    <li><a href="#hero-section">Главная</a></li>
+                    <li><a href="#gameplay-section">Геймплей</a></li>
+                    <li><a href="#customization-section">Детали</a></li>
+                    <li><a href="#world-section">Город</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Кнопка мобильного меню (бургер) -->
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Открыть меню">
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 
+            Секция 1: Главный экран (Hero).
+            Представляет игру: персонаж-шар (Пакман), который строит машину.
+        -->
+        <section id="hero-section" class="hero-section">
+            <!-- Декоративные пиксельные точки на фоне -->
+            <div class="pixel-dots-bg" id="pixel-dots"></div>
+            
+            <div class="container hero-content">
+                <!-- Место для изображения персонажа (шар Пакман) -->
+                <div class="hero-image-wrapper">
+                    <div class="hero-image-container" id="hero-img">
+                        <!-- 
+                            Большой Пакман на главном экране.
+                            Чтобы заменить на своё изображение, замени весь div.pacman-hero на:
+                            <img src="images/hero-character.png" alt="Персонаж Пакман" style="width:100%; height:auto;">
+                        -->
+                        <div class="pacman pacman-hero">
+                            <div class="pacman-body">
+                                <div class="pacman-mouth"></div>
+                                <div class="pacman-eye"></div>
+                            </div>
+                        </div>
+                        <div class="pacman-hero-shadow"></div>
+                    </div>
+                    
+                    <!-- Плавающие монетки вокруг персонажа -->
+                    <div class="floating-coins">
+                        <span class="coin coin-1">💰</span>
+                        <span class="coin coin-2">🪙</span>
+                        <span class="coin coin-3">💵</span>
+                        <span class="coin coin-4">💎</span>
+                    </div>
+                </div>
+                
+                <div class="hero-text">
+                    <h2 class="hero-title">
+                        <span class="title-line">Ты — шар.</span>
+                        <span class="title-line">Твоя цель —</span>
+                        <span class="title-line highlight-text">ТАЧКА МЕЧТЫ!</span>
+                    </h2>
+                    <p class="hero-subtitle">
+                        Уникальный 3D-симулятор, где ты играешь за круглого персонажа в стиле Пакман. 
+                        Зарабатывай деньги, покупай детали, строй свой идеальный автомобиль 
+                        и покоряй открытый город!
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#gameplay-section" class="btn btn-primary">
+                            🎮 Как играть
+                        </a>
+                        <a href="#customization-section" class="btn btn-secondary">
+                            🔧 Детали
+                        </a>
+                    </div>
+                    
+                    <!-- Краткая статистика игры -->
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Деталей</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">3D</span>
+                            <span class="stat-label">Открытый мир</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">∞</span>
+                            <span class="stat-label">Заработок</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Индикатор скролла -->
+            <div class="scroll-indicator">
+                <span>Узнай больше</span>
+                <div class="scroll-arrow">▼</div>
+            </div>
+        </section>
+
+        <!-- 
+            Секция 2: Геймплей.
+            Объясняет, как играть, как зарабатывать деньги.
+        -->
+        <section id="gameplay-section" class="gameplay-section">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="icon-title">🕹️</span> 
+                    Как это работает
+                </h2>
+                <p class="section-subtitle">
+                    Простая, но затягивающая механика: гоняй, собирай монеты, строй машину!
+                </p>
+                
+                <div class="gameplay-grid">
+                    <!-- Карточка 1: Персонаж -->
+                    <div class="gameplay-card">
+                        <div class="card-icon-wrapper">
+                            <!-- Маленький Пакман в карточке -->
+                            <div class="pacman pacman-card">
+                                <div class="pacman-body">
+                                    <div class="pacman-mouth"></div>
+                                    <div class="pacman-eye"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <h3>Ты — Шар-Пакман</h3>
+                        <p>
+                            Твой персонаж — круглый шар с глазами, как у классического Пакмана. 
+                            Катайся по городу, собирай монеты и зарабатывай на детали!
+                        </p>
+                    </div>
+                    
+                    <!-- Карточка 2: Заработок -->
+                    <div class="gameplay-card">
+                        <div class="card-icon-wrapper">
+                            <span class="card-emoji">💸</span>
+                        </div>
+                        <h3>Зарабатывай Деньги</h3>
+                        <p>
+                            Выполняй заказы, участвуй в гонках, собирай бонусы на улицах. 
+                            Чем больше ездишь — тем богаче становишься!
+                        </p>
+                    </div>
+                    
+                    <!-- Карточка 3: Покупка деталей -->
+                    <div class="gameplay-card">
+                        <div class="card-icon-wrapper">
+                            <span class="card-emoji">🛒</span>
+                        </div>
+                        <h3>Покупай Детали</h3>
+                        <p>
+                            Заходи в гараж, выбирай из 50+ деталей: двигатели, колёса, 
+                            спойлеры, неоновая подсветка. Собери уникальный автомобиль!
+                        </p>
+                    </div>
+                    
+                    <!-- Карточка 4: 3D Мир -->
+                    <div class="gameplay-card">
+                        <div class="card-icon-wrapper">
+                            <span class="card-emoji">🌆</span>
+                        </div>
+                        <h3>Открытый 3D Город</h3>
+                        <p>
+                            Полноценный трёхмерный мир с улицами, трассами, 
+                            скрытыми локациями и секретными бонусами. Исследуй всё!
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Блок с изображением геймплея -->
+                <div class="gameplay-screenshot">
+                    <!-- 
+                        Заглушка для скриншота.
+                        Замени на: <img src="images/garage.png" alt="Геймплей" style="width:100%; height:100%; object-fit:cover;">
+                    -->
+                    <div class="img-placeholder">
+                        <span>🎮 Скриншот геймплея</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            Секция 3: Кастомизация и детали.
+            Показывает, что можно улучшить в машине.
+        -->
+        <section id="customization-section" class="customization-section">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="icon-title">🔧</span> 
+                    Детали и Тюнинг
+                </h2>
+                <p class="section-subtitle">
+                    Покупай детали на заработанные деньги. Делай свою машину быстрее, 
+                    круче и ярче!
+                </p>
+                
+                <!-- Сетка деталей -->
+                <div class="parts-grid">
+                    <!-- Деталь 1: Двигатель -->
+                    <div class="part-card">
+                        <div class="part-image">
+                            <!-- Замени на: <img src="images/parts/engine.png" alt="Двигатель" style="width:100%; height:100%; object-fit:cover;"> -->
+                            <div class="img-placeholder part-placeholder">
+                                <span>⚙️</span>
+                            </div>
+                        </div>
+                        <div class="part-info">
+                            <h3>Двигатель V8</h3>
+                            <p>Мощный двигатель для максимальной скорости.</p>
+                            <div class="part-price">💰 500 монет</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Деталь 2: Шины -->
+                    <div class="part-card">
+                        <div class="part-image">
+                            <div class="img-placeholder part-placeholder">
+                                <span>🛞</span>
+                            </div>
+                        </div>
+                        <div class="part-info">
+                            <h3>Гоночные шины</h3>
+                            <p>Отличное сцепление с дорогой на любых поворотах.</p>
+                            <div class="part-price">💰 300 монет</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Деталь 3: Турбо -->
+                    <div class="part-card">
+                        <div class="part-image">
+                            <div class="img-placeholder part-placeholder">
+                                <span>💨</span>
+                            </div>
+                        </div>
+                        <div class="part-info">
+                            <h3>Турбо-наддув</h3>
+                            <p>Мгновенное ускорение для обгона соперников.</p>
+                            <div class="part-price">💰 750 монет</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Деталь 4: Неон -->
+                    <div class="part-card">
+                        <div class="part-image">
+                            <div class="img-placeholder part-placeholder">
+                                <span>🎨</span>
+                            </div>
+                        </div>
+                        <div class="part-info">
+                            <h3>Неоновая подсветка</h3>
+                            <p>Выделяйся в ночном городе ярким свечением.</p>
+                            <div class="part-price">💰 200 монет</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Деталь 5: Выхлоп -->
+                    <div class="part-card">
+                        <div class="part-image">
+                            <div class="img-placeholder part-placeholder">
+                                <span>🔊</span>
+                            </div>
+                        </div>
+                        <div class="part-info">
+                            <h3>Выхлопная система</h3>
+                            <p>Мощный звук и пламя из выхлопной трубы.</p>
+                            <div class="part-price">💰 400 монет</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Деталь 6: Анти-крыло -->
+                    <div class="part-card">
+                        <div class="part-image">
+                            <div class="img-placeholder part-placeholder">
+                                <span>🪽</span>
+                            </div>
+                        </div>
+                        <div class="part-info">
+                            <h3>Анти-крыло</h3>
+                            <p>Прижимная сила для устойчивости на высоких скоростях.</p>
+                            <div class="part-price">💰 350 монет</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Блок с демонстрацией машины -->
+                <div class="car-showcase">
+                    <!-- 
+                        Заглушка для собранной машины.
+                        Замени на: <img src="images/car-customization.png" alt="Собранная машина" style="width:100%; height:100%; object-fit:cover;">
+                    -->
+                    <div class="img-placeholder car-placeholder">
+                        <span>🚗 Собери свою машину здесь!</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            Секция 4: Город и мир.
+            Описание открытого 3D-мира.
+        -->
+        <section id="world-section" class="world-section">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="icon-title">🌍</span> 
+                    Открытый 3D Мир
+                </h2>
+                <p class="section-subtitle">
+                    Огромный город с дневными и ночными циклами, районами и секретами.
+                </p>
+                
+                <div class="world-layout">
+                    <div class="world-text">
+                        <ul class="world-features-list">
+                            <li>
+                                <span class="list-icon">🏙️</span>
+                                <div>
+                                    <strong>Деловой центр</strong>
+                                    <p>Высокие небоскрёбы, офисы, дорогие заказы.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="list-icon">🏭</span>
+                                <div>
+                                    <strong>Промышленная зона</strong>
+                                    <p>Заводы, склады, грязные, но денежные миссии.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="list-icon">🌳</span>
+                                <div>
+                                    <strong>Пригород</strong>
+                                    <p>Спокойные улицы, парковки, испытания на выносливость.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="list-icon">🌃</span>
+                                <div>
+                                    <strong>Ночной город</strong>
+                                    <p>Неон, гонки по встречной, секретные встречи.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="world-image">
+                        <!-- 
+                            Заглушка для города.
+                            Замени на: <img src="images/city.png" alt="3D Город" style="width:100%; height:100%; object-fit:cover;">
+                        -->
+                        <div class="img-placeholder world-placeholder">
+                            <span>🌆 3D Город</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 
+            Секция 5: Призыв к действию (CTA).
+            Завершающий блок с призывом играть.
+        -->
+        <section class="cta-section">
+            <div class="container cta-content">
+                <!-- Маленький Пакман в CTA -->
+                <div class="pacman pacman-cta">
+                    <div class="pacman-body">
+                        <div class="pacman-mouth"></div>
+                        <div class="pacman-eye"></div>
+                    </div>
+                </div>
+                <h2>Готов построить свою тачку?</h2>
+                <p>Зарабатывай, покупай, улучшай! Стань легендой улиц в роли шара-Пакмана!</p>
+                <a href="#" class="btn btn-primary btn-large">
+                    🎮 Играть сейчас
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <!-- Логотип в футере -->
+            <div class="footer-logo">
+                <div class="pacman pacman-footer">
+                    <div class="pacman-body">
+                        <div class="pacman-mouth"></div>
+                        <div class="pacman-eye"></div>
+                    </div>
+                </div>
+                <span>Pac<span class="highlight">Racer</span></span>
+            </div>
+            <p>&copy; 2025 PacRacer Game. Все права защищены.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Discord" class="social-link">🎮 Discord</a>
+                <a href="#" aria-label="YouTube" class="social-link">▶️ YouTube</a>
+                <a href="#" aria-label="TikTok" class="social-link">🎵 TikTok</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Подключаем внешний JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
